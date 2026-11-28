@@ -1,3 +1,4 @@
+from seclog_lite.engine import analyze_extended
 import argparse
 import csv
 import ipaddress
@@ -45,12 +46,21 @@ def main():
     p.add_argument('--window', type=int, default=300)
     p.add_argument('--year', type=int, default=datetime.now().year)
     p.add_argument('--format', choices=['text','json','csv'], default='text')
+    p.add_argument('--spray-threshold', type=int, default=5,
+                   help='Distinct accounts required for a spraying alert')
     a = p.parse_args()
+    if a.spray_threshold < 1:
+        p.error('spray threshold must be positive')
     if a.threshold < 1 or a.window < 1 or not 1 <= a.year <= 9999:
         p.error('threshold, window and year must be positive and year must be <= 9999')
     try:
         with open(a.file, encoding='utf-8', errors='replace') as f:
-            alerts = analyze(f, a.threshold, a.window, a.year)
+            alerts = analyze_extended(
+                f, threshold=a.threshold,
+                window=a.window,
+                spray_threshold=a.spray_threshold,
+                year=a.year
+            )
     except OSError as e:
         p.exit(1, f'{e}\n')
     if a.format == 'json':
