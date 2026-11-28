@@ -1,3 +1,4 @@
+from seclog_lite.report import generate_html
 from seclog_lite.engine import analyze_extended
 import argparse
 import csv
@@ -45,7 +46,7 @@ def main():
     p.add_argument('--threshold', type=int, default=5)
     p.add_argument('--window', type=int, default=300)
     p.add_argument('--year', type=int, default=datetime.now().year)
-    p.add_argument('--format', choices=['text','json','csv'], default='text')
+    p.add_argument('--format', choices=['text','json','csv','html'], default='text')
     p.add_argument('--spray-threshold', type=int, default=5,
                    help='Distinct accounts required for a spraying alert')
     a = p.parse_args()
@@ -63,7 +64,9 @@ def main():
             )
     except OSError as e:
         p.exit(1, f'{e}\n')
-    if a.format == 'json':
+    if a.format == 'html':
+        print(generate_html(alerts))
+    elif a.format == 'json':
         print(json.dumps(alerts, indent=2))
     elif a.format == 'csv':
         w = csv.DictWriter(sys.stdout, fieldnames=['timestamp','ip','user','severity','rule','mitre','count'])
