@@ -61,7 +61,7 @@ Customize detection:
 
     seclog sample.log --threshold 5 --window 300
 
-For v0.3.0 development builds, standard input is supported:
+Standard input is supported:
 
     cat sample.log | seclog - --format json
 
@@ -99,7 +99,7 @@ No telemetry or external data transmission is required.
 
 ## Limitations
 
-Supports traditional SSH authentication logs and, in the upcoming v0.3.0, ISO 8601 timestamps. Offset-aware timestamps are normalized to UTC; timestamps without offsets are assumed to use the same time basis. Mixed local time zones and traditional year rollover are not inferred.
+Supports traditional SSH authentication logs and ISO 8601 timestamps. Offset-aware timestamps are normalized to UTC; timestamps without offsets are assumed to use the same time basis. Mixed local time zones and traditional year rollover are not inferred.
 Detection rules are heuristic indicators and do not
 confirm that an attack or compromise has occurred.
 
@@ -120,4 +120,6 @@ Early-stage public project. Contributions and feedback are welcome.
 
 - [Source code](https://github.com/sharveshnagarajan/seclog-lite)
 - [PyPI package](https://pypi.org/project/seclog-lite/)
-- [Release v0.2.0](https://github.com/sharveshnagarajan/seclog-lite/releases/tag/v0.2.0)
+- [Latest release](https://github.com/sharveshnagarajan/seclog-lite/releases/latest)
+- [Report a bug or suggest a feature](https://github.com/sharveshnagarajan/seclog-lite/issues/new/choose)
+- [Contribution guide](CONTRIBUTING.md)
