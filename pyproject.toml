@@ -3,10 +3,16 @@ requires = ['setuptools>=61']
 build-backend = 'setuptools.build_meta'
 [project]
 name = 'seclog-lite'
-version = '0.2.0'
+version = '0.3.0'
 description = 'Offline SSH authentication log analysis'
 requires-python = '>=3.10'
 readme = 'README.md'
+license = {file = 'LICENSE'}
+keywords = ['ssh', 'security', 'log-analysis', 'soc']
+
+[project.urls]
+Repository = 'https://github.com/sharveshnagarajan/seclog-lite'
+Issues = 'https://github.com/sharveshnagarajan/seclog-lite/issues'
 [project.scripts]
 seclog = 'seclog_lite.cli:main'
 [tool.setuptools.packages.find]

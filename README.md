@@ -61,6 +61,10 @@ Customize detection:
 
     seclog sample.log --threshold 5 --window 300
 
+For v0.3.0 development builds, standard input is supported:
+
+    cat sample.log | seclog - --format json
+
 ## Security Dashboard
 
 Generate a self-contained HTML report from an authorized SSH log:
@@ -95,7 +99,7 @@ No telemetry or external data transmission is required.
 
 ## Limitations
 
-Currently supports traditional SSH authentication logs.
+Supports traditional SSH authentication logs and, in the upcoming v0.3.0, ISO 8601 timestamps. Offset-aware timestamps are normalized to UTC; timestamps without offsets are assumed to use the same time basis. Mixed local time zones and traditional year rollover are not inferred.
 Detection rules are heuristic indicators and do not
 confirm that an attack or compromise has occurred.
 

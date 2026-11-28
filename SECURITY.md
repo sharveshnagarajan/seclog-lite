@@ -7,8 +7,7 @@ and release versions of SecLog Lite.
 
 ## Reporting a Vulnerability
 
-Please use GitHub private vulnerability reporting
-when it becomes available for this repository.
+Please use [GitHub private vulnerability reporting](https://github.com/sharveshnagarajan/seclog-lite/security/advisories/new).
 
 Do not publicly disclose sensitive vulnerability
 details before a fix can be evaluated.

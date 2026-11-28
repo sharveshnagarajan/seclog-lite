@@ -42,7 +42,7 @@ def analyze(lines, threshold=5, window=300, year=None):
 
 def main():
     p = argparse.ArgumentParser(description='Analyze authorized SSH authentication logs offline')
-    p.add_argument('file')
+    p.add_argument('file', help='Log file path, or - for standard input')
     p.add_argument('--threshold', type=int, default=5)
     p.add_argument('--window', type=int, default=300)
     p.add_argument('--year', type=int, default=datetime.now().year)
@@ -55,7 +55,8 @@ def main():
     if a.threshold < 1 or a.window < 1 or not 1 <= a.year <= 9999:
         p.error('threshold, window and year must be positive and year must be <= 9999')
     try:
-        with open(a.file, encoding='utf-8', errors='replace') as f:
+        from contextlib import nullcontext
+        with (nullcontext(sys.stdin) if a.file == '-' else open(a.file, encoding='utf-8', errors='replace')) as f:
             alerts = analyze_extended(
                 f, threshold=a.threshold,
                 window=a.window,

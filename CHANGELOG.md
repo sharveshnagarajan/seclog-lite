@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+- ISO 8601 timestamps and UTC normalization for offset-aware input.
+- Standard input support.
+- Incremental distinct-account counting.
+- Additional parser and CLI tests.
+- Expanded package metadata.
+
 ## 0.2.0
 
 ### Added

@@ -1,7 +1,7 @@
 """Extended SSH security detection engine."""
 
-from collections import defaultdict, deque
-from datetime import datetime, timedelta
+from collections import Counter, defaultdict, deque
+from datetime import datetime, timedelta, timezone
 import ipaddress
 import re
 
@@ -14,6 +14,22 @@ PATTERN = re.compile(
 STAMP = re.compile(
     r'^([A-Z][a-z]{2}\s+\d+\s+\d{2}:\d{2}:\d{2})\s'
 )
+
+
+ISO_STAMP = re.compile(r"^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)\s")
+
+
+def parse_timestamp(line, year):
+    iso = ISO_STAMP.match(line)
+    if iso:
+        value = datetime.fromisoformat(iso[1].replace("Z", "+00:00"))
+        if value.tzinfo is not None:
+            value = value.astimezone(timezone.utc).replace(tzinfo=None)
+        return value
+    stamp = STAMP.match(line)
+    if stamp:
+        return datetime.strptime(f"{year} {stamp[1]}", "%Y %b %d %H:%M:%S")
+    raise ValueError("Unsupported timestamp")
 
 
 def analyze_extended(
@@ -29,18 +45,14 @@ def analyze_extended(
 
     for line in lines:
         match = PATTERN.search(line)
-        stamp = STAMP.match(line)
 
-        if not match or not stamp:
+        if not match:
             continue
 
         try:
             ip = str(ipaddress.ip_address(match[4]))
-            time = datetime.strptime(
-                f"{year} {stamp[1]}",
-                "%Y %b %d %H:%M:%S"
-            )
-        except ValueError:
+            time = parse_timestamp(line, year)
+        except (ValueError, OverflowError):
             continue
 
         events.append((
@@ -51,11 +63,17 @@ def analyze_extended(
     failures = defaultdict(deque)
     accounts = defaultdict(deque)
     invalid_accounts = defaultdict(deque)
+    source_counts = defaultdict(Counter)
+    invalid_counts = defaultdict(Counter)
     duration = timedelta(seconds=window)
 
-    def expire(queue, time):
+    def expire(queue, time, counts=None):
         while queue and time - queue[0][0] > duration:
-            queue.popleft()
+            _, account = queue.popleft()
+            if counts is not None:
+                counts[account] -= 1
+                if not counts[account]:
+                    del counts[account]
 
     def emit(time, ip, user, severity, rule, mitre, count):
         alerts.append({
@@ -75,15 +93,20 @@ def analyze_extended(
         source = accounts[ip]
         unknown = invalid_accounts[ip]
 
-        for queue in (recent, source, unknown):
-            expire(queue, time)
+        counts = source_counts[ip]
+        invalid = bool(invalid)
+        unknown_counts = invalid_counts[ip]
+        expire(recent, time)
+        expire(source, time, counts)
+        expire(unknown, time, unknown_counts)
 
         if action == "Failed password":
             recent.append((time, user))
 
-            previous = len({u for _, u in source})
+            previous = len(counts)
             source.append((time, user))
-            distinct = len({u for _, u in source})
+            counts[user] += 1
+            distinct = len(counts)
 
             if len(recent) == threshold:
                 emit(
@@ -100,9 +123,10 @@ def analyze_extended(
                 )
 
             if invalid:
-                before = len({u for _, u in unknown})
+                before = len(unknown_counts)
                 unknown.append((time, user))
-                after = len({u for _, u in unknown})
+                unknown_counts[user] += 1
+                after = len(unknown_counts)
 
                 if before < spray_threshold <= after:
                     emit(
