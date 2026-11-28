@@ -61,6 +61,20 @@ Customize detection:
 
     seclog sample.log --threshold 5 --window 300
 
+## Security Dashboard
+
+Generate a self-contained HTML report from an authorized SSH log:
+
+```bash
+seclog sample.log --format html > report.html
+```
+
+Open `report.html` in a browser to review severity counts, suspicious IP addresses, detection rules, and MITRE ATT&CK mappings.
+
+![SecLog Lite HTML security dashboard showing two alerts from synthetic SSH authentication logs](docs/images/dashboard.png)
+
+*Example dashboard generated from synthetic test logs using documentation-only IP addresses. Alerts are heuristic indicators, not confirmation of compromise.*
+
 ## Detection Rules
 
 | Rule | MITRE ATT&CK |
