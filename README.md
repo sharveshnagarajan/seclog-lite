@@ -1,22 +1,97 @@
 # SecLog Lite
 
-An offline, dependency-free Python prototype for detecting repeated SSH authentication failures in authorized Linux logs.
+Lightweight, dependency-free Python toolkit for offline
+SSH security log analysis and threat detection.
 
-## Quick start
-Python 3.10 or newer is required. From the project directory:
+![Version](https://img.shields.io/badge/version-0.2.0-blue)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![Dependencies](https://img.shields.io/badge/dependencies-zero-green)
 
-```sh
-python3 -m seclog_lite.cli sample.log
-python3 -m seclog_lite.cli sample.log --format json
-python3 -m unittest discover -s tests -v
-```
-Optional installation: `python3 -m pip install .` then `seclog sample.log`.
+## Overview
 
-## Detection
-By default, five failures from the same IP within 300 seconds generate a medium alert. A subsequent successful login within that window generates a high alert. T1110 is a heuristic mapping, not proof of compromise. Adjust `--threshold` and `--window` as needed. CSV and JSON output are supported.
+SecLog Lite helps cybersecurity students, developers,
+system administrators and security analysts identify
+suspicious authentication activity in SSH logs.
+
+All analysis runs locally without cloud services,
+external APIs or third-party runtime dependencies.
+
+## Features
+
+- SSH brute-force detection
+- Potential password spraying detection
+- Invalid account probing detection
+- Successful login after repeated failures
+- IPv4 and IPv6 support
+- Configurable detection thresholds
+- MITRE ATT&CK mappings
+- JSON, CSV, text and HTML reports
+- Offline security reporting dashboard
+
+## Installation
+
+Python 3.10 or later is required.
+
+From the project directory:
+
+    python3 -m pip install .
+
+## Quick Start
+
+    seclog sample.log
+
+Generate a JSON report:
+
+    seclog sample.log --format json
+
+Generate a CSV report:
+
+    seclog sample.log --format csv
+
+Generate an HTML dashboard:
+
+    seclog sample.log --format html > report.html
+
+Customize detection:
+
+    seclog sample.log --threshold 5 --window 300
+
+## Detection Rules
+
+| Rule | MITRE ATT&CK |
+| --- | --- |
+| Repeated SSH failures | T1110.001 |
+| Possible password spraying | T1110.003 |
+| Invalid account probing | T1110 |
+| Success after failures | T1110.001 |
+
+## Testing
+
+    python3 -m unittest discover -s tests -v
+
+## Privacy
+
+SecLog Lite processes logs locally.
+No telemetry or external data transmission is required.
 
 ## Limitations
-Supports traditional English syslog timestamps and OpenSSH authentication messages only. Use `--year` for historical logs; files spanning multiple years are not supported. Logs are sorted in memory. Not a production SIEM. Alerts may be false positives. Only analyze logs you are authorized to access; reports may contain personal information. No network requests are made.
+
+Currently supports traditional SSH authentication logs.
+Detection rules are heuristic indicators and do not
+confirm that an attack or compromise has occurred.
+
+Analyze only logs you are authorized to access.
 
 ## Roadmap
-ISO timestamps, streaming analysis, more log formats, packaging and community feedback. License to be selected by the maintainer before public release.
+
+- Additional Linux log formats
+- Real-time log monitoring
+- Improved threat analytics
+- Configurable detection rules
+- PyPI distribution
+- Community-driven improvements
+
+## Project Status
+
+Early-stage development. Contributions and feedback
+are welcome once the public repository is available.
