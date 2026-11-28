@@ -1,11 +1,12 @@
 # SecLog Lite
 
+[![CI](https://github.com/sharveshnagarajan/seclog-lite/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sharveshnagarajan/seclog-lite/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/seclog-lite)](https://pypi.org/project/seclog-lite/)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://pypi.org/project/seclog-lite/)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 Lightweight, dependency-free Python toolkit for offline
 SSH security log analysis and threat detection.
-
-![Version](https://img.shields.io/badge/version-0.2.0-blue)
-![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Dependencies](https://img.shields.io/badge/dependencies-zero-green)
 
 ## Overview
 
@@ -32,9 +33,13 @@ external APIs or third-party runtime dependencies.
 
 Python 3.10 or later is required.
 
-From the project directory:
+Install the published package from PyPI:
 
-    python3 -m pip install .
+    python3 -m pip install seclog-lite
+
+For local development, from the project directory:
+
+    python3 -m pip install -e .
 
 ## Quick Start
 
@@ -88,10 +93,13 @@ Analyze only logs you are authorized to access.
 - Real-time log monitoring
 - Improved threat analytics
 - Configurable detection rules
-- PyPI distribution
+- Expanded packaging and automated releases
 - Community-driven improvements
 
 ## Project Status
 
-Early-stage development. Contributions and feedback
-are welcome once the public repository is available.
+Early-stage public project. Contributions and feedback are welcome.
+
+- [Source code](https://github.com/sharveshnagarajan/seclog-lite)
+- [PyPI package](https://pypi.org/project/seclog-lite/)
+- [Release v0.2.0](https://github.com/sharveshnagarajan/seclog-lite/releases/tag/v0.2.0)
